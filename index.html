@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pet Adoption Management System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Pet Adoption Management System</h1>
+      <p class="subtitle">Real-time listings, guided workflow, and automated notifications.</p>
+    </div>
+    <button id="seedDataBtn" class="btn secondary">Reset Demo Data</button>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2>Adoptable Animals (Real-Time Profiles)</h2>
+      <div class="controls-row">
+        <input id="petSearch" type="search" placeholder="Search by name, species, breed..." />
+        <select id="petFilterSpecies">
+          <option value="all">All Species</option>
+          <option value="Dog">Dog</option>
+          <option value="Cat">Cat</option>
+          <option value="Rabbit">Rabbit</option>
+          <option value="Bird">Bird</option>
+        </select>
+        <button id="newListingBtn" class="btn">Add New Listing</button>
+      </div>
+      <div id="petList" class="pet-grid"></div>
+    </section>
+
+    <section class="card">
+      <h2>User Interaction & Engagement</h2>
+      <div class="stats">
+        <div><strong id="favoritesCount">0</strong><span>Favorites</span></div>
+        <div><strong id="applicationsCount">0</strong><span>Applications</span></div>
+      </div>
+      <h3>Favorite Pets</h3>
+      <ul id="favoritesList" class="simple-list"></ul>
+      <h3>Application History</h3>
+      <ul id="applicationHistory" class="simple-list"></ul>
+      <h3>Personalized Updates</h3>
+      <ul id="personalizedUpdates" class="simple-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Guided Adoption Workflow</h2>
+      <form id="applicationForm" class="grid-form">
+        <label>Applicant Name<input required name="applicantName" /></label>
+        <label>Email<input required name="email" type="email" /></label>
+        <label>Phone<input required name="phone" /></label>
+        <label>Pet ID<input required name="petId" placeholder="e.g., PET-101" /></label>
+        <label>Residence Type
+          <select required name="residenceType">
+            <option value="">Select</option>
+            <option>Apartment</option>
+            <option>House</option>
+            <option>Farm</option>
+          </select>
+        </label>
+        <label>Has Landlord Approval?
+          <select required name="landlordApproval">
+            <option value="">Select</option>
+            <option>Yes</option>
+            <option>No</option>
+            <option>Not Applicable</option>
+          </select>
+        </label>
+        <label class="full">Why do you want to adopt this pet?
+          <textarea required name="motivation" rows="3"></textarea>
+        </label>
+        <label class="full">Uploaded Documents (comma-separated names)
+          <input required name="documents" placeholder="ID Card, Proof of Address, ..." />
+        </label>
+        <button class="btn full" type="submit">Submit Application</button>
+      </form>
+      <p class="hint">After submission, an admin can move the application across standardized stages.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Applicant</th>
+            <th>Pet</th>
+            <th>Stage</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="applicationTableBody"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Automated Notification System</h2>
+      <div class="controls-row">
+        <button id="markReadBtn" class="btn secondary">Mark All Read</button>
+      </div>
+      <ul id="notificationFeed" class="simple-list"></ul>
+    </section>
+  </main>
+
+  <dialog id="listingDialog">
+    <form id="listingForm" method="dialog" class="grid-form">
+      <h3>Add Pet Listing</h3>
+      <label>Name<input required name="name" /></label>
+      <label>Species<input required name="species" /></label>
+      <label>Breed<input required name="breed" /></label>
+      <label>Age<input required name="age" /></label>
+      <label>Location<input required name="location" /></label>
+      <label class="full">Temperament<input required name="temperament" /></label>
+      <menu>
+        <button class="btn secondary" value="cancel">Cancel</button>
+        <button class="btn" value="default">Save</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
